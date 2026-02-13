@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block theme %}theme-department{% endblock %}
+{% block title %}{{ dept }} Dashboard{% endblock %}
+
+{% block nav %}
+<a href="/department/{{ dept }}/reported">Reported</a>
+<a href="/department/{{ dept }}/waiting">Waiting</a>
+<a href="/department/{{ dept }}/solved">Solved</a>
+{% endblock %}
+
+{% block content %}
+<h2>{{ dept }} Department</h2>
+
+<div class="row">
+    <div class="card"><h3>Reported</h3><p>{{ reported }}</p></div>
+    <div class="card"><h3>Waiting</h3><p>{{ waiting }}</p></div>
+    <div class="card"><h3>Solved</h3><p>{{ solved }}</p></div>
+</div>
+{% endblock %}

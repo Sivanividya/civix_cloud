@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+civix.db
+static/uploads/reports/*
+static/uploads/resolved/*

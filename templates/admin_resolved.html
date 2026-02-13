@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block theme %}theme-admin{% endblock %}
+{% block title %}Resolved Issues - Admin{% endblock %}
+
+{% block nav %}
+<a href="/admin/dashboard">Dashboard</a>
+<a href="/admin/reports">Reports</a>
+<a href="/admin/approval">Approval</a>
+<a href="/admin/pending">Pending</a>
+{% endblock %}
+
+{% block content %}
+<h2>Resolved Issues</h2>
+
+{% if issues|length == 0 %}
+<div class="card">
+    <p>No resolved issues yet.</p>
+</div>
+{% endif %}
+
+{% for issue in issues %}
+<div class="card row">
+    <img class="thumb" src="/{{ issue['resolved_image_path'] }}">
+    <div>
+        <p><b>ID:</b> {{ issue['id'] }}</p>
+        <p><b>Status:</b> {{ issue['status'] }}</p>
+        <p><b>Department:</b> {{ issue['assigned_department'] }}</p>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

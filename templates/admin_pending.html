@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block theme %}theme-admin{% endblock %}
+{% block title %}Pending Issues - Admin{% endblock %}
+
+{% block nav %}
+<a href="/admin/dashboard">Dashboard</a>
+<a href="/admin/reports">Reports</a>
+<a href="/admin/approval">Approval</a>
+<a href="/admin/resolved">Resolved</a>
+{% endblock %}
+
+{% block content %}
+<h2>Pending / Yet to Solve</h2>
+
+{% if issues|length == 0 %}
+<div class="card">
+    <p>No pending issues.</p>
+</div>
+{% endif %}
+
+{% for issue in issues %}
+<div class="card row">
+    <img class="thumb" src="/{{ issue['image_path'] }}">
+    <div>
+        <p><b>ID:</b> {{ issue['id'] }}</p>
+        <p><b>Status:</b> {{ issue['status'] }}</p>
+        <p><b>Department:</b> {{ issue['assigned_department'] or "Not Assigned" }}</p>
+        <p><b>Location:</b> {{ issue['latitude'] }}, {{ issue['longitude'] }}</p>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block theme %}theme-department{% endblock %}
+{% block title %}{{ dept }} - Reported Issues{% endblock %}
+
+{% block nav %}
+<a href="/department/{{ dept }}/dashboard">Dashboard</a>
+<a href="/department/{{ dept }}/reported">Reported</a>
+<a href="/department/{{ dept }}/waiting">Waiting</a>
+<a href="/department/{{ dept }}/solved">Solved</a>
+{% endblock %}
+
+{% block content %}
+<h2>{{ dept }} - Reported Issues</h2>
+
+{% if issues|length == 0 %}
+<div class="card">
+    <p>No reported issues.</p>
+</div>
+{% endif %}
+
+{% for issue in issues %}
+<div class="card row">
+    <div>
+        <p><b>Reported Image</b></p>
+        <img class="thumb" src="/{{ issue['image_path'] }}">
+    </div>
+
+    <div>
+        <p><b>ID:</b> {{ issue['id'] }}</p>
+        <p><b>Status:</b> {{ issue['status'] }}</p>
+        <p><b>Location:</b> {{ issue['latitude'] }}, {{ issue['longitude'] }}</p>
+
+        <form method="POST" action="/department/resolve/{{ issue['id'] }}" enctype="multipart/form-data">
+            <input type="file" name="resolved_image" required>
+            <br><br>
+            <button class="btn" type="submit">Submit Resolution</button>
+        </form>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

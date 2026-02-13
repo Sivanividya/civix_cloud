@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CiviX - {{ department }} Department</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; background: #f4f6f8; padding: 20px; }
+        .issue-card { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; display: flex; gap: 15px; }
+        img { width: 150px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+<h2>{{ department }} Department - Assigned Issues</h2>
+
+{% for issue in issues %}
+<div class="issue-card">
+    <div>
+        <p><b>Reported Image:</b></p>
+        <img src="/{{ issue['image_path'] }}">
+        {% if issue['resolved_image_path'] %}
+            <p><b>Resolved Image:</b></p>
+            <img src="/{{ issue['resolved_image_path'] }}">
+        {% endif %}
+    </div>
+    <div>
+        <p><b>ID:</b> {{ issue['id'] }}</p>
+        <p><b>Status:</b> {{ issue['status'] }}</p>
+        <p><b>Location:</b> {{ issue['latitude'] }}, {{ issue['longitude'] }}</p>
+
+        {% if not issue['resolved_image_path'] %}
+        <form method="POST" action="/department/resolve/{{ issue['id'] }}" enctype="multipart/form-data">
+            <label>Upload Resolved Image:</label><br>
+            <input type="file" name="resolved_image" required>
+            <br><br>
+            <button type="submit">Submit Resolution</button>
+        </form>
+        {% else %}
+        <p>Resolution already submitted.</p>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+
+{% if issues|length == 0 %}
+<p>No issues assigned.</p>
+{% endif %}
+
+</body>
+</html>

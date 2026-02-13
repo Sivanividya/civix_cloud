@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block theme %}theme-admin{% endblock %}
+{% block title %}Assign Reports - Admin{% endblock %}
+
+{% block nav %}
+<a href="/admin/dashboard">Dashboard</a>
+<a href="/admin/approval">Approval</a>
+<a href="/admin/pending">Pending</a>
+<a href="/admin/resolved">Resolved</a>
+{% endblock %}
+
+{% block content %}
+<h2>Assign Reports</h2>
+
+{% if issues|length == 0 %}
+<div class="card">
+    <p>No reports available.</p>
+</div>
+{% endif %}
+
+{% for issue in issues %}
+<div class="card row">
+    <img class="thumb" src="/{{ issue['image_path'] }}">
+
+    <div>
+        <p><b>ID:</b> {{ issue['id'] }}</p>
+        <p><b>Status:</b> {{ issue['status'] }}</p>
+        <p><b>Department:</b> {{ issue['assigned_department'] or "Not Assigned" }}</p>
+        <p><b>Location:</b> {{ issue['latitude'] }}, {{ issue['longitude'] }}</p>
+
+        <form method="POST">
+            <input type="hidden" name="issue_id" value="{{ issue['id'] }}">
+            <select name="department" required>
+                <option value="">Select Department</option>
+                <option>Sanitation</option>
+                <option>Roads</option>
+                <option>Water</option>
+                <option>Streetlight</option>
+            </select>
+            <br><br>
+            <button class="btn" type="submit">Assign</button>
+        </form>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

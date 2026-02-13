@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CiviX - Citizen Portal</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; background:#f4f6f8; padding:20px; }
+        .card { background:white; padding:15px; margin-bottom:15px; border-radius:8px; box-shadow:0 0 5px rgba(0,0,0,0.1); }
+        .issue { display:flex; gap:15px; }
+        img { width:150px; border:1px solid #ccc; }
+        h2 { margin-bottom:10px; }
+    </style>
+</head>
+<body>
+
+<h2>Report a Civic Issue</h2>
+
+<div class="card">
+    <form method="POST" enctype="multipart/form-data">
+        <label>Select Image:</label><br>
+        <input type="file" name="image" required><br><br>
+
+        <input type="hidden" name="latitude" id="latitude">
+        <input type="hidden" name="longitude" id="longitude">
+
+        <p>
+            <b>Location:</b><br>
+            Latitude: <span id="latText">Fetching...</span><br>
+            Longitude: <span id="lonText">Fetching...</span>
+        </p>
+
+        <button type="submit">Submit Report</button>
+    </form>
+</div>
+
+<hr>
+
+<h2>My Reports</h2>
+
+{% if issues|length == 0 %}
+    <p>No reports yet.</p>
+{% endif %}
+
+{% for issue in issues %}
+<div class="card issue">
+    <div>
+        <p><b>Reported Image:</b></p>
+        <img src="/{{ issue['image_path'] }}">
+        {% if issue['resolved_image_path'] %}
+            <p><b>Resolved Image:</b></p>
+            <img src="/{{ issue['resolved_image_path'] }}">
+        {% endif %}
+    </div>
+    <div>
+        <p><b>ID:</b> {{ issue['id'] }}</p>
+        <p><b>Date:</b> {{ issue['timestamp'] }}</p>
+        <p><b>Status:</b> {{ issue['status'] }}</p>
+        <p><b>Department:</b> {{ issue['assigned_department'] or "Not Assigned" }}</p>
+        <p><b>Location:</b> {{ issue['latitude'] }}, {{ issue['longitude'] }}</p>
+    </div>
+</div>
+{% endfor %}
+
+<script>
+if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+        function(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            document.getElementById("latitude").value = lat;
+            document.getElementById("longitude").value = lon;
+            document.getElementById("latText").innerText = lat;
+            document.getElementById("lonText").innerText = lon;
+        },
+        function() {
+            document.getElementById("latText").innerText = "Permission denied";
+            document.getElementById("lonText").innerText = "Permission denied";
+        }
+    );
+}
+</script>
+
+</body>
+</html>

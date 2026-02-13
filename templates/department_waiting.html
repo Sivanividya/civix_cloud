@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block theme %}theme-department{% endblock %}
+{% block title %}{{ dept }} - Waiting for Approval{% endblock %}
+
+{% block nav %}
+<a href="/department/{{ dept }}/dashboard">Dashboard</a>
+<a href="/department/{{ dept }}/reported">Reported</a>
+<a href="/department/{{ dept }}/waiting">Waiting</a>
+<a href="/department/{{ dept }}/solved">Solved</a>
+{% endblock %}
+
+{% block content %}
+<h2>{{ dept }} - Waiting for Admin Approval</h2>
+
+{% if issues|length == 0 %}
+<div class="card">
+    <p>No issues waiting for approval.</p>
+</div>
+{% endif %}
+
+{% for issue in issues %}
+<div class="card row">
+    <div>
+        <p><b>Reported</b></p>
+        <img class="thumb" src="/{{ issue['image_path'] }}">
+        <p style="margin-top:10px;"><b>Resolved</b></p>
+        <img class="thumb" src="/{{ issue['resolved_image_path'] }}">
+    </div>
+    <div>
+        <p><b>ID:</b> {{ issue['id'] }}</p>
+        <p><b>Status:</b> {{ issue['status'] }}</p>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

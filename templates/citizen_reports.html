@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block theme %}theme-citizen{% endblock %}
+
+
+{% block title %}My Reports - CiviX{% endblock %}
+
+{% block nav %}
+<a href="/citizen/report">Report Issue</a>
+<a href="/citizen/reports">My Reports</a>
+{% endblock %}
+
+{% block content %}
+<h2>My Reports</h2>
+
+{% if issues|length == 0 %}
+<div class="card">
+    <p>You haven’t reported any issues yet.</p>
+    <a href="/citizen/report"><button class="btn">Report an Issue</button></a>
+</div>
+{% endif %}
+
+{% for issue in issues %}
+<div class="card">
+    <div class="row">
+        <div>
+            <p><b>Reported</b></p>
+            <img class="thumb" src="/{{ issue['image_path'] }}">
+            {% if issue['resolved_image_path'] %}
+                <p style="margin-top:12px;"><b>Resolved</b></p>
+                <img class="thumb" src="/{{ issue['resolved_image_path'] }}">
+            {% endif %}
+        </div>
+
+        <div>
+            <p><b>ID:</b> {{ issue['id'] }}</p>
+            <p><b>Date:</b> {{ issue['timestamp'] }}</p>
+            <p><b>Department:</b> {{ issue['assigned_department'] or "Not Assigned" }}</p>
+
+            <p><b>Status:</b>
+                {% if issue['status'] == "Reported" %}
+                    <span class="badge reported">Reported</span>
+                {% elif issue['status'] == "Assigned" %}
+                    <span class="badge assigned">Assigned</span>
+                {% elif issue['status'] == "Resolved (Pending Admin Approval)" %}
+                    <span class="badge waiting">Waiting Approval</span>
+                {% elif issue['status'] == "Closed" %}
+                    <span class="badge closed">Resolved</span>
+                {% endif %}
+            </p>
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}CiviX{% endblock %}</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        :root {
+            --bg1: #0f172a;
+            --bg2: #020617;
+            --card-bg: rgba(255,255,255,0.08);
+            --text: #e5e7eb;
+            --muted: #94a3b8;
+            --border: rgba(255,255,255,0.15);
+        }
+
+        /* THEMES */
+        body.theme-citizen { --accent: #22d3ee; --accent2: #60a5fa; }
+        body.theme-admin { --accent: #818cf8; --accent2: #c084fc; }
+        body.theme-department { --accent: #34d399; --accent2: #86efac; }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(1000px 600px at 10% 10%, #1e293b, transparent),
+                radial-gradient(800px 500px at 90% 20%, var(--accent), transparent),
+                linear-gradient(135deg, var(--bg1), var(--bg2));
+            background-attachment: fixed;
+        }
+
+        header {
+            backdrop-filter: blur(10px);
+            background: rgba(15,23,42,0.6);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            margin-left: 18px;
+            opacity: 0.85;
+            transition: 0.25s;
+        }
+
+        nav a:hover { opacity: 1; color: var(--accent); }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 28px;
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #020617;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.25s;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .btn:hover { transform: translateY(-2px) scale(1.03); }
+        .btn:active { transform: scale(0.97); }
+
+        .row { display: flex; gap: 20px; flex-wrap: wrap; }
+
+        img.thumb {
+            width: 160px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+        img.thumb:hover { transform: scale(1.05); }
+
+        h2 {
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p { color: var(--muted); }
+    </style>
+</head>
+<body class="{% block theme %}{% endblock %}">
+
+<header>
+    <h1>CiviX</h1>
+    <nav>{% block nav %}{% endblock %}</nav>
+</header>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

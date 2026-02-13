@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block theme %}theme-department{% endblock %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CiviX - {{ dept }} Waiting for Approval</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; background:#f4f6f8; padding:20px; }
+        .issue { background:white; padding:15px; margin-bottom:15px; border-radius:8px; display:flex; gap:15px; }
+        img { width:150px; border:1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+<h2>{{ dept }} - Waiting for Admin Approval</h2>
+<a href="/department/{{ dept }}/dashboard">⬅ Back to Dashboard</a>
+
+{% for issue in issues %}
+<div class="issue">
+    <div>
+        <p><b>Reported:</b></p>
+        <img src="/{{ issue['image_path'] }}">
+        <p><b>Resolved:</b></p>
+        <img src="/{{ issue['resolved_image_path'] }}">
+    </div>
+    <div>
+        <p><b>ID:</b> {{ issue['id'] }}</p>
+        <p><b>Status:</b> {{ issue['status'] }}</p>
+    </div>
+</div>
+{% endfor %}
+
+{% if issues|length == 0 %}
+<p>No issues waiting for approval.</p>
+{% endif %}
+
+</body>
+</html>

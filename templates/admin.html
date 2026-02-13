@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CiviX - Admin Dashboard</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; background: #f4f6f8; padding: 20px; }
+        .issue-card { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; display: flex; gap: 15px; }
+        img { width: 150px; border: 1px solid #ccc; }
+        .status { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2>Admin Dashboard - All Issues</h2>
+
+{% for issue in issues %}
+<div class="issue-card">
+    <div>
+        <p><b>Reported Image:</b></p>
+        <img src="/{{ issue['image_path'] }}">
+        {% if issue['resolved_image_path'] %}
+            <p><b>Resolved Image:</b></p>
+            <img src="/{{ issue['resolved_image_path'] }}">
+        {% endif %}
+    </div>
+    <div>
+        <p><b>ID:</b> {{ issue['id'] }}</p>
+        <p><b>Time:</b> {{ issue['timestamp'] }}</p>
+        <p><b>Location:</b> {{ issue['latitude'] }}, {{ issue['longitude'] }}</p>
+        <p class="status"><b>Status:</b> {{ issue['status'] }}</p>
+        <p><b>Department:</b> {{ issue['assigned_department'] or "Not Assigned" }}</p>
+
+        {% if issue['status'] == "Reported" or issue['status'] == "Assigned" %}
+        <form method="POST">
+            <input type="hidden" name="issue_id" value="{{ issue['id'] }}">
+            <select name="department" required>
+                <option value="">-- Select Department --</option>
+                <option value="Sanitation">Sanitation</option>
+                <option value="Roads">Roads</option>
+                <option value="Streetlight">Streetlight</option>
+                <option value="Water">Water</option>
+            </select>
+            <button type="submit">Assign</button>
+        </form>
+        {% endif %}
+
+        {% if issue['status'] == "Resolved (Pending Admin Approval)" %}
+        <form method="POST" action="/admin/approve/{{ issue['id'] }}">
+            <button type="submit">Approve Resolution</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+
+{% if issues|length == 0 %}
+<p>No issues yet.</p>
+{% endif %}
+
+</body>
+</html>

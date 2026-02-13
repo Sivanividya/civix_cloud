@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block theme %}theme-admin{% endblock %}
+{% block title %}Approve Resolutions - Admin{% endblock %}
+
+{% block nav %}
+<a href="/admin/dashboard">Dashboard</a>
+<a href="/admin/reports">Reports</a>
+<a href="/admin/pending">Pending</a>
+<a href="/admin/resolved">Resolved</a>
+{% endblock %}
+
+{% block content %}
+<h2>Approve Resolutions</h2>
+
+{% if issues|length == 0 %}
+<div class="card">
+    <p>No issues waiting for approval.</p>
+</div>
+{% endif %}
+
+{% for issue in issues %}
+<div class="card">
+    <div class="row">
+        <div>
+            <p><b>Reported Image</b></p>
+            <img class="thumb" src="/{{ issue['image_path'] }}">
+        </div>
+
+        <div>
+            <p><b>Resolved Image</b></p>
+            <img class="thumb" src="/{{ issue['resolved_image_path'] }}">
+        </div>
+
+        <div>
+            <p><b>ID:</b> {{ issue['id'] }}</p>
+            <p><b>Status:</b> {{ issue['status'] }}</p>
+
+            <form method="POST" action="/admin/approve/{{ issue['id'] }}">
+                <button class="btn" type="submit">Approve Resolution</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}
